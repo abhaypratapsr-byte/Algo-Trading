@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: nifty
+    description: NIFTY 50 market data, indicators, regime, and signal endpoints
 paths:
   /healthz:
     get:
@@ -24,6 +26,105 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /nifty/quote:
+    get:
+      operationId: getNiftyQuote
+      tags: [nifty]
+      summary: Latest NIFTY 50 quote
+      description: Returns the latest live NIFTY 50 index quote
+      responses:
+        "200":
+          description: Latest quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+  /nifty/history:
+    get:
+      operationId: getNiftyHistory
+      tags: [nifty]
+      summary: NIFTY 50 historical candles
+      description: Returns historical daily OHLCV candles for NIFTY 50
+      parameters:
+        - name: range
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["1mo", "3mo", "6mo", "1y", "2y"]
+            default: "6mo"
+      responses:
+        "200":
+          description: Historical candles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+  /nifty/indicators:
+    get:
+      operationId: getNiftyIndicators
+      tags: [nifty]
+      summary: Latest technical indicators
+      description: Returns the latest computed technical indicator values for NIFTY 50
+      responses:
+        "200":
+          description: Latest indicators
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IndicatorSnapshot"
+  /nifty/regime:
+    get:
+      operationId: getNiftyRegime
+      tags: [nifty]
+      summary: Market regime classification
+      description: Classifies the current NIFTY 50 market regime based on real price action
+      responses:
+        "200":
+          description: Current regime
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegimeResult"
+  /nifty/signal:
+    get:
+      operationId: getNiftySignal
+      tags: [nifty]
+      summary: Composite BUY / NO-TRADE signal
+      description: Rule-based multi-factor composite signal with transparent reasoning breakdown
+      responses:
+        "200":
+          description: Composite signal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignalResult"
+  /nifty/breadth:
+    get:
+      operationId: getNiftyBreadth
+      tags: [nifty]
+      summary: Market breadth snapshot
+      description: Advance/decline snapshot computed from a basket of large NIFTY 50 constituents
+      responses:
+        "200":
+          description: Breadth snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BreadthResult"
+  /nifty/constituents:
+    get:
+      operationId: getNiftyConstituents
+      tags: [nifty]
+      summary: Tracked NIFTY 50 constituents
+      description: Returns the tracked basket of large NIFTY 50 constituents with latest change percent
+      responses:
+        "200":
+          description: Constituents list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConstituentsResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +134,277 @@ components:
           type: string
       required:
         - status
-
+    Quote:
+      type: object
+      properties:
+        symbol:
+          type: string
+        price:
+          type: number
+        previousClose:
+          type: number
+        change:
+          type: number
+        changePercent:
+          type: number
+        dayHigh:
+          type: number
+        dayLow:
+          type: number
+        volume:
+          type: number
+        asOf:
+          type: string
+      required:
+        - symbol
+        - price
+        - previousClose
+        - change
+        - changePercent
+        - dayHigh
+        - dayLow
+        - volume
+        - asOf
+    Candle:
+      type: object
+      properties:
+        date:
+          type: string
+        open:
+          type: number
+        high:
+          type: number
+        low:
+          type: number
+        close:
+          type: number
+        volume:
+          type: number
+      required:
+        - date
+        - open
+        - high
+        - low
+        - close
+        - volume
+    HistoryResponse:
+      type: object
+      properties:
+        symbol:
+          type: string
+        candles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Candle"
+      required:
+        - symbol
+        - candles
+    IndicatorSnapshot:
+      type: object
+      properties:
+        asOf:
+          type: string
+        close:
+          type: number
+        ema20:
+          type: number
+        ema50:
+          type: number
+        ema200:
+          type: number
+        sma20:
+          type: number
+        sma50:
+          type: number
+        rsi14:
+          type: number
+        macd:
+          type: number
+        macdSignal:
+          type: number
+        macdHistogram:
+          type: number
+        adx14:
+          type: number
+        atr14:
+          type: number
+        bollingerUpper:
+          type: number
+        bollingerMiddle:
+          type: number
+        bollingerLower:
+          type: number
+        vwap:
+          type: number
+        supertrend:
+          type: number
+        supertrendDirection:
+          type: string
+          enum: ["bullish", "bearish"]
+        donchianUpper:
+          type: number
+        donchianLower:
+          type: number
+      required:
+        - asOf
+        - close
+        - ema20
+        - ema50
+        - ema200
+        - sma20
+        - sma50
+        - rsi14
+        - macd
+        - macdSignal
+        - macdHistogram
+        - adx14
+        - atr14
+        - bollingerUpper
+        - bollingerMiddle
+        - bollingerLower
+        - vwap
+        - supertrend
+        - supertrendDirection
+        - donchianUpper
+        - donchianLower
+    RegimeResult:
+      type: object
+      properties:
+        regime:
+          type: string
+          enum:
+            [
+              "strong_bull",
+              "weak_bull",
+              "sideways",
+              "weak_bear",
+              "strong_bear",
+              "high_volatility",
+            ]
+        trendStrength:
+          type: number
+        volatilityAnnualized:
+          type: number
+        description:
+          type: string
+      required:
+        - regime
+        - trendStrength
+        - volatilityAnnualized
+        - description
+    SignalFactor:
+      type: object
+      properties:
+        name:
+          type: string
+        passed:
+          type: boolean
+        detail:
+          type: string
+        weight:
+          type: number
+      required:
+        - name
+        - passed
+        - detail
+        - weight
+    SignalResult:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum: ["BUY", "NO_TRADE"]
+        confidence:
+          type: number
+        score:
+          type: number
+        maxScore:
+          type: number
+        reasoning:
+          type: string
+        suggestedStopLoss:
+          type: number
+        suggestedTarget:
+          type: number
+        riskRewardRatio:
+          type: number
+        factors:
+          type: array
+          items:
+            $ref: "#/components/schemas/SignalFactor"
+        asOf:
+          type: string
+      required:
+        - decision
+        - confidence
+        - score
+        - maxScore
+        - reasoning
+        - suggestedStopLoss
+        - suggestedTarget
+        - riskRewardRatio
+        - factors
+        - asOf
+    ConstituentQuote:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        sector:
+          type: string
+        price:
+          type: number
+        changePercent:
+          type: number
+      required:
+        - symbol
+        - name
+        - sector
+        - price
+        - changePercent
+    ConstituentsResponse:
+      type: object
+      properties:
+        constituents:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConstituentQuote"
+      required:
+        - constituents
+    BreadthResult:
+      type: object
+      properties:
+        advancing:
+          type: integer
+        declining:
+          type: integer
+        unchanged:
+          type: integer
+        totalTracked:
+          type: integer
+        breadthPercent:
+          type: number
+        sectorSummary:
+          type: array
+          items:
+            type: object
+            properties:
+              sector:
+                type: string
+              avgChangePercent:
+                type: number
+            required:
+              - sector
+              - avgChangePercent
+        asOf:
+          type: string
+      required:
+        - advancing
+        - declining
+        - unchanged
+        - totalTracked
+        - breadthPercent
+        - sectorSummary
+        - asOf

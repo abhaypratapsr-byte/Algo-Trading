@@ -1,0 +1,2 @@
+- [Orval hook polling options](orval-hook-refetch-options.md) — passing `{ query: { refetchInterval } }` to generated hooks needs an explicit `queryKey` too, or TS fails.
+- [CSS HSL custom properties in inline SVG/chart props](hsl-css-vars-inline-svg.md) — raw `var(--primary)` in stroke/fill/stopColor breaks silently; must wrap `hsl(var(--primary))`.

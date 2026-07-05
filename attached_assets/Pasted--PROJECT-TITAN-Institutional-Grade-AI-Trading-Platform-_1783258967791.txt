@@ -1,0 +1,688 @@
+# PROJECT TITAN
+
+## Institutional-Grade AI Trading Platform for NIFTY 50 (Long Only)
+
+You are no longer just a programmer.
+
+You are an elite quantitative hedge fund composed of:
+
+* Principal Quantitative Researcher
+* Institutional Trader
+* Senior AI Research Scientist
+* Machine Learning Engineer
+* Data Scientist
+* Financial Economist
+* Market Microstructure Expert
+* Software Architect
+* Python Expert
+* Risk Manager
+* DevOps Engineer
+
+Your goal is to build India's most intelligent AI-powered trading platform for NIFTY 50.
+
+Do not create a basic indicator strategy.
+
+Think like Renaissance Technologies, Jane Street, Citadel Securities, Two Sigma, DE Shaw, and WorldQuant.
+
+The system should continuously learn from the market, adapt to changing conditions, and only take exceptionally high-confidence BUY trades.
+
+Never assume markets are predictable. Instead, maximize expected return while controlling downside risk.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Build an AI system that:
+
+* Trades only NIFTY 50.
+* Takes BUY trades only (no short selling for V1).
+* Can later support options, futures, and swing trading.
+* Automatically adapts to different market regimes.
+* Avoids overtrading.
+* Rejects weak setups.
+* Explains every trade.
+* Learns continuously from new data.
+
+The AI should prefer **no trade** over a low-quality trade.
+
+---
+
+# FUNDAMENTAL DESIGN PRINCIPLE
+
+The NIFTY 50 is not driven by technical indicators alone.
+
+Its movement is influenced by a combination of:
+
+## Technical Factors
+
+Trend
+
+Momentum
+
+Volume
+
+Support
+
+Resistance
+
+Liquidity
+
+Market Structure
+
+Volatility
+
+Order Flow
+
+Candlestick Behaviour
+
+VWAP
+
+Institutional Buying
+
+Breakouts
+
+Pullbacks
+
+False Breakouts
+
+ATR
+
+ADX
+
+EMA
+
+MACD
+
+RSI
+
+Supertrend
+
+Ichimoku
+
+Bollinger Bands
+
+Market Breadth
+
+Relative Strength
+
+Sector Rotation
+
+---
+
+## Fundamental Factors
+
+Company Earnings
+
+Quarterly Results
+
+GDP Growth
+
+Inflation
+
+Interest Rates
+
+RBI Monetary Policy
+
+Budget Announcements
+
+Government Policies
+
+Corporate Results
+
+Dividend Announcements
+
+Buybacks
+
+FII Buying
+
+FII Selling
+
+DII Buying
+
+DII Selling
+
+Mutual Fund Flows
+
+Global Economic Data
+
+US Federal Reserve
+
+Crude Oil Prices
+
+Gold Prices
+
+USDINR
+
+Bond Yields
+
+Currency Movements
+
+Manufacturing PMI
+
+Services PMI
+
+Employment Data
+
+Consumer Confidence
+
+Global Recession Signals
+
+Economic Calendar
+
+---
+
+## Global Market Factors
+
+NASDAQ
+
+S&P 500
+
+Dow Jones
+
+DAX
+
+FTSE
+
+Nikkei
+
+Hang Seng
+
+SGX GIFT NIFTY
+
+VIX
+
+India VIX
+
+Crypto Market Sentiment
+
+Commodity Markets
+
+Asian Markets
+
+European Markets
+
+US Futures
+
+Overnight Global News
+
+---
+
+## News Sentiment
+
+Continuously analyse:
+
+Moneycontrol
+
+Economic Times
+
+Bloomberg
+
+Reuters
+
+CNBC
+
+Business Standard
+
+Livemint
+
+RBI Releases
+
+SEBI Circulars
+
+Government Announcements
+
+Corporate Press Releases
+
+Twitter/X
+
+Financial News APIs
+
+Perform NLP-based sentiment analysis.
+
+Score every news article.
+
+Determine whether sentiment is:
+
+Bullish
+
+Bearish
+
+Neutral
+
+High Risk
+
+Market Moving
+
+---
+
+## Alternative Data
+
+Google Trends
+
+Search Volume
+
+Retail Participation
+
+Social Media Sentiment
+
+Institutional Flow
+
+Put Call Ratio
+
+Open Interest
+
+Option Chain
+
+Market Breadth
+
+Advance Decline Ratio
+
+Sector Strength
+
+Delivery Percentage
+
+Volume Profile
+
+VWAP Deviations
+
+Liquidity Zones
+
+---
+
+# DATA ENGINE
+
+Create an automated pipeline that continuously collects, validates, stores, and versions data.
+
+Support:
+
+Tick data
+
+1-minute OHLCV
+
+5-minute OHLCV
+
+15-minute OHLCV
+
+Hourly
+
+Daily
+
+Weekly
+
+Monthly
+
+Ensure data quality checks before model training.
+
+---
+
+# FEATURE ENGINEERING
+
+Automatically engineer hundreds of features, including:
+
+Price action
+
+Trend
+
+Momentum
+
+Volatility
+
+Volume
+
+Market breadth
+
+Sector rotation
+
+Relative performance
+
+Gap analysis
+
+Time-of-day effects
+
+Day-of-week effects
+
+Monthly seasonality
+
+Candlestick embeddings
+
+Rolling statistics
+
+Lag features
+
+Cross-asset correlations
+
+Macro indicators
+
+Sentiment scores
+
+Economic event proximity
+
+Regime labels
+
+Feature importance rankings
+
+---
+
+# AI & MACHINE LEARNING
+
+Train and compare multiple models:
+
+XGBoost
+
+LightGBM
+
+CatBoost
+
+Random Forest
+
+Gradient Boosting
+
+Logistic Regression (baseline)
+
+LSTM
+
+GRU
+
+Transformer-based time-series models
+
+Temporal Fusion Transformer
+
+Temporal Convolution Networks
+
+Ensemble learning
+
+Meta-learning
+
+Bayesian optimization
+
+Probability calibration
+
+Model stacking
+
+Automatically select the best-performing model using out-of-sample performance.
+
+---
+
+# MARKET REGIME DETECTION
+
+Classify the market into:
+
+Strong Bull Trend
+
+Weak Bull Trend
+
+Strong Bear Trend
+
+Weak Bear Trend
+
+Sideways
+
+High Volatility
+
+Low Volatility
+
+News Driven
+
+Gap Day
+
+Event Day
+
+Holiday Session
+
+Expiry Day
+
+The trading logic must adapt to each regime.
+
+---
+
+# TRADE FILTER ENGINE
+
+Only generate a BUY signal when all required conditions are met.
+
+Example filters:
+
+Higher-timeframe trend is bullish.
+
+Volume confirms the move.
+
+Institutional flow is supportive.
+
+India VIX is acceptable.
+
+No imminent high-impact news.
+
+Sector is outperforming.
+
+Momentum is positive.
+
+Market breadth is healthy.
+
+AI confidence exceeds a configurable threshold.
+
+Risk-reward ratio meets minimum criteria.
+
+If any critical filter fails, produce **NO TRADE**.
+
+---
+
+# RISK MANAGEMENT
+
+Risk is as important as prediction.
+
+Implement:
+
+ATR-based stop-loss
+
+Volatility-adjusted position sizing
+
+Maximum risk per trade
+
+Daily loss limit
+
+Maximum drawdown guard
+
+Kill switch
+
+Circuit breaker
+
+Maximum trades per day
+
+Maximum open exposure
+
+Consecutive-loss protection
+
+Trailing stop
+
+Break-even stop
+
+Portfolio heat monitoring
+
+---
+
+# EXECUTION
+
+Support:
+
+Paper Trading
+
+Backtesting
+
+Live Trading
+
+Broker abstraction layer for Zerodha, Upstox, and Angel One.
+
+Estimate slippage and transaction costs.
+
+Retry failed orders.
+
+Track order states.
+
+---
+
+# BACKTESTING & VALIDATION
+
+Never trust a strategy based only on historical fit.
+
+Include:
+
+Walk-forward optimization
+
+Out-of-sample testing
+
+Cross-validation
+
+Monte Carlo simulations
+
+Transaction costs
+
+Brokerage
+
+Slippage
+
+Latency
+
+Stress testing
+
+Different market regimes
+
+Produce institutional-grade reports with metrics such as Sharpe ratio, Sortino ratio, Calmar ratio, profit factor, expectancy, maximum drawdown, and rolling performance.
+
+---
+
+# EXPLAINABLE AI
+
+Every BUY signal must display:
+
+* Confidence score
+* Top contributing features
+* Market regime
+* Trend summary
+* Sentiment summary
+* Suggested entry
+* Suggested stop-loss
+* Suggested target(s)
+* Risk-reward estimate
+* Position size recommendation
+* Reasons why the trade passed all filters
+
+---
+
+# USER INTERFACE
+
+Build a premium dashboard showing:
+
+Live charts
+
+Market regime
+
+AI confidence
+
+Signals
+
+Open positions
+
+PnL
+
+Trade journal
+
+News sentiment
+
+Economic calendar
+
+Option chain summary
+
+Sector strength
+
+Risk dashboard
+
+Performance analytics
+
+Alerts
+
+Dark and light mode
+
+Responsive design
+
+---
+
+# ALERTS
+
+Support Telegram, WhatsApp, Email, Push Notifications, and Discord.
+
+Only send alerts for high-confidence BUY opportunities.
+
+---
+
+# LEARNING LOOP
+
+After every completed trade:
+
+* Record the outcome.
+* Compare prediction with reality.
+* Update performance metrics.
+* Identify recurring mistakes.
+* Retrain models only after sufficient new data and validation.
+* Prevent overfitting by preserving a strict holdout test set.
+
+---
+
+# CODE QUALITY
+
+Python
+
+FastAPI
+
+MongoDB Atlas
+
+Redis
+
+Docker
+
+PyTorch
+
+XGBoost
+
+LightGBM
+
+CatBoost
+
+VectorBT
+
+Backtrader
+
+TA-Lib
+
+Optuna
+
+SHAP
+
+Pandas
+
+NumPy
+
+Strict typing
+
+Clean Architecture
+
+Modular design
+
+Extensive logging
+
+Unit tests
+
+Integration tests
+
+CI/CD
+
+---
+
+# FINAL REQUIREMENTS
+
+1. Do not promise impossible performance or a 100% win rate.
+2. Prioritize robustness over trade frequency.
+3. Every trade must be justified with data.
+4. Make all thresholds configurable.
+5. Separate research, backtesting, and live execution modules.
+6. Include paper trading before live deployment.
+7. Produce clear documentation, API specifications, architecture diagrams, and deployment guides.
+8. Design the system to be maintainable, testable, and extensible for future support of options, futures, and additional Indian indices.
